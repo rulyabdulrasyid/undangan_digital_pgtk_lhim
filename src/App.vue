@@ -18,7 +18,6 @@ const scrollRevealEnabled = ref(false)
 const backdropAudio = ref(null)
 const isMusicPlaying = ref(false)
 const audioError = ref('')
-const trailerReady = ref(false)
 const trailerError = ref(false)
 const trailerVideoUrl = '/video/trailer_lhim.mp4'
 
@@ -117,13 +116,7 @@ function handleAudioError() {
   audioError.value = 'File suara latar tidak dapat dimuat.'
 }
 
-function handleTrailerLoaded() {
-  trailerReady.value = true
-  trailerError.value = false
-}
-
 function handleTrailerError() {
-  trailerReady.value = false
   trailerError.value = true
 }
 
@@ -380,24 +373,20 @@ async function submitRsvp() {
         <div class="trailer-card">
           <div class="trailer-player">
             <video
-              v-show="trailerReady"
               class="trailer-video"
               controls
               playsinline
               preload="metadata"
-              @loadeddata="handleTrailerLoaded"
               @error="handleTrailerError"
             >
               <source :src="trailerVideoUrl" type="video/mp4" />
               Browser Anda tidak mendukung pemutaran video.
             </video>
-            <div v-if="!trailerReady" class="trailer-placeholder" role="status">
-              <span class="trailer-play-mark" aria-hidden="true">{{ trailerError ? '!' : '▶' }}</span>
-              <strong>{{ trailerError ? 'Trailer belum dapat dimuat' : 'Trailer segera hadir' }}</strong>
+            <div v-if="trailerError" class="trailer-placeholder" role="status">
+              <span class="trailer-play-mark" aria-hidden="true">!</span>
+              <strong>Trailer belum dapat dimuat</strong>
               <p>
-                {{ trailerError
-                  ? 'Periksa file video di public/video/trailer.mp4.'
-                  : 'Video akan diputar di sini setelah tersedia.' }}
+                Periksa file video di public/video/trailer_lhim.mp4.
               </p>
             </div>
           </div>
