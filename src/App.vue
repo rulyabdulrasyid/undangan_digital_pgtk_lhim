@@ -20,7 +20,7 @@ const isMusicPlaying = ref(false)
 const audioError = ref('')
 const trailerReady = ref(false)
 const trailerError = ref(false)
-const trailerVideoUrl = '/video/trailer.mp4'
+const trailerVideoUrl = '/video/trailer_lhim.mp4'
 
 const eventDate = new Date('2026-12-12T07:30:00+07:00')
 const eventDateLabel = 'Sabtu, 12 Desember 2026'
