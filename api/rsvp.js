@@ -16,6 +16,7 @@ export default async function handler(req, res) {
 
     if (error instanceof RsvpUpstreamError) {
       console.error('Google Apps Script RSVP upstream error.', error.diagnostics)
+      return res.status(502).json({ ok: false, error: error.message })
     } else {
       console.error('Unexpected RSVP API error.', error)
     }
