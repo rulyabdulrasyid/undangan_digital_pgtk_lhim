@@ -13,6 +13,9 @@ const isSubmitting = ref(false)
 const backdropAudio = ref(null)
 const isMusicPlaying = ref(false)
 const audioError = ref('')
+const trailerReady = ref(false)
+const trailerError = ref(false)
+const trailerVideoUrl = '/video/trailer.mp4'
 
 const eventDate = new Date('2026-12-17T07:30:00+07:00')
 const eventDateLabel = 'Kamis, 17 Desember 2026'
@@ -91,6 +94,16 @@ function handleAudioError() {
   audioError.value = 'File suara latar tidak dapat dimuat.'
 }
 
+function handleTrailerLoaded() {
+  trailerReady.value = true
+  trailerError.value = false
+}
+
+function handleTrailerError() {
+  trailerReady.value = false
+  trailerError.value = true
+}
+
 async function submitRsvp() {
   if (isSubmitting.value) return
 
@@ -158,6 +171,7 @@ async function submitRsvp() {
         <nav class="site-nav" aria-label="Navigasi undangan">
           <a href="#beranda">Beranda</a>
           <a href="#acara">Rangkaian Acara</a>
+          <a href="#trailer">Trailer</a>
           <a href="#konfirmasi">Konfirmasi</a>
         </nav>
         <a class="header-cta" href="#konfirmasi">Simpan tanggal <span aria-hidden="true">↗</span></a>
@@ -253,6 +267,39 @@ async function submitRsvp() {
             <h3>{{ item.title }}<br />{{ item.detail }}</h3>
             <span class="agenda-arrow" aria-hidden="true">↗</span>
           </article>
+        </div>
+      </section>
+
+      <section id="trailer" class="trailer-section container">
+        <div class="section-heading">
+          <span class="section-kicker">CERITA DI BALIK ACARA</span>
+          <h2>Yuk, saksikan <span>trailer assembly</span></h2>
+          <p>Intip keseruan dan keistimewaan anak-anak sebelum hari perayaan.</p>
+        </div>
+        <div class="trailer-card">
+          <div class="trailer-player">
+            <video
+              v-show="trailerReady"
+              class="trailer-video"
+              controls
+              playsinline
+              preload="metadata"
+              @loadeddata="handleTrailerLoaded"
+              @error="handleTrailerError"
+            >
+              <source :src="trailerVideoUrl" type="video/mp4" />
+              Browser Anda tidak mendukung pemutaran video.
+            </video>
+            <div v-if="!trailerReady" class="trailer-placeholder" role="status">
+              <span class="trailer-play-mark" aria-hidden="true">{{ trailerError ? '!' : '▶' }}</span>
+              <strong>{{ trailerError ? 'Trailer belum dapat dimuat' : 'Trailer segera hadir' }}</strong>
+              <p>
+                {{ trailerError
+                  ? 'Periksa file video di public/video/trailer.mp4.'
+                  : 'Video akan diputar di sini setelah tersedia.' }}
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
