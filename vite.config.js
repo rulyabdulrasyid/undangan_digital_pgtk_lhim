@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
-import { RsvpValidationError, submitRsvpToSheet } from './server/rsvp.js'
+import { RsvpUpstreamError, RsvpValidationError, submitRsvpToSheet } from './server/rsvp.js'
 
 function localRsvpApi() {
   return {
@@ -46,7 +46,11 @@ function localRsvpApi() {
               return
             }
 
-            console.error('Gagal mengirim RSVP ke Google Apps Script.', error)
+            if (error instanceof RsvpUpstreamError) {
+              console.error('Google Apps Script RSVP upstream error.', error.diagnostics)
+            } else {
+              console.error('Unexpected RSVP API error.', error)
+            }
             respond(502, { ok: false, error: 'Gagal menyimpan konfirmasi.' })
           }
         })

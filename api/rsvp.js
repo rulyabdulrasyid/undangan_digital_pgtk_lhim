@@ -1,4 +1,4 @@
-import { RsvpValidationError, submitRsvpToSheet } from '../server/rsvp.js'
+import { RsvpUpstreamError, RsvpValidationError, submitRsvpToSheet } from '../server/rsvp.js'
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -14,7 +14,11 @@ export default async function handler(req, res) {
       return res.status(400).json({ ok: false, error: error.message })
     }
 
-    console.error('Gagal mengirim RSVP ke Google Apps Script.', error)
+    if (error instanceof RsvpUpstreamError) {
+      console.error('Google Apps Script RSVP upstream error.', error.diagnostics)
+    } else {
+      console.error('Unexpected RSVP API error.', error)
+    }
     return res.status(502).json({ ok: false, error: 'Gagal menyimpan konfirmasi.' })
   }
 }

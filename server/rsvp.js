@@ -1,4 +1,4 @@
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyWWQxLlNkRRQJwVG5KJoqgyaOz_f2e4aKcFHgTLkcd_BsKTJtFyK6ArDkSUtls1IpM/exec'
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx8Dgtt-8X5PlsodESd4Z_BhzlH6mxNO-XvdEO1H4185X7xW5efqotceIVnRcQbs8xC/exec'
 
 export class RsvpValidationError extends Error {
   constructor(message) {
@@ -8,10 +8,19 @@ export class RsvpValidationError extends Error {
 }
 
 export class RsvpUpstreamError extends Error {
-  constructor(message) {
+  constructor(message, diagnostics) {
     super(message)
     this.name = 'RsvpUpstreamError'
+    this.diagnostics = diagnostics
   }
+}
+
+function getResponseBodyType(body) {
+  const trimmedBody = body.trim()
+  if (!trimmedBody) return 'empty'
+  if (/^<(?:!doctype|html)/i.test(trimmedBody)) return 'html'
+  if (/^(?:\{|\[)/.test(trimmedBody)) return 'json'
+  return trimmedBody === 'OK' ? 'expected-text' : 'text'
 }
 
 export async function submitRsvpToSheet(payload) {
@@ -48,13 +57,20 @@ export async function submitRsvpToSheet(payload) {
       headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
       body: data.toString(),
     })
-  } catch {
-    throw new RsvpUpstreamError('Tidak dapat terhubung ke Google Apps Script.')
+  } catch (error) {
+    throw new RsvpUpstreamError('Tidak dapat terhubung ke Google Apps Script.', {
+      reason: error instanceof Error ? error.message : 'Unknown network error',
+    })
   }
 
   const responseBody = await response.text()
   if (!response.ok || responseBody.trim() !== 'OK') {
-    throw new RsvpUpstreamError('Google Apps Script gagal menyimpan konfirmasi.')
+    throw new RsvpUpstreamError('Google Apps Script gagal menyimpan konfirmasi.', {
+      status: response.status,
+      contentType: response.headers.get('content-type') || 'unknown',
+      responseBodyType: getResponseBodyType(responseBody),
+      responseBodyLength: responseBody.length,
+    })
   }
 
   return { ok: true }
