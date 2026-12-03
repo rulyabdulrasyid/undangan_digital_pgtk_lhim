@@ -19,7 +19,15 @@ const backdropAudio = ref(null)
 const isMusicPlaying = ref(false)
 const audioError = ref('')
 const trailerError = ref(false)
-const trailerVideoUrl = '/video/trailer_lhim.mp4'
+const trailerVideoUrl = '/video/trailer.mp4'
+const rundown = [
+  { time: '07.30 - 08.00', activity: 'Pengkondisian' },
+  { time: '08.00 - 08.10', activity: 'Opening Art' },
+  { time: '08.10 - 08.20', activity: 'Pembukaan dan Pembacaan Ayat Suci Al-Quran' },
+  { time: '08.20 - 08.45', activity: 'Sambutan dan doa' },
+  { time: '08.45 - 11.00', activity: 'Penampilan Drama Nada untuk Ibu Pertiwi' },
+  { time: '11.00 - selesai', activity: 'Penutupan' },
+]
 
 const eventDate = new Date('2026-12-12T07:30:00+07:00')
 const eventDateLabel = 'Sabtu, 12 Desember 2026'
@@ -223,6 +231,7 @@ async function submitRsvp() {
         <nav class="site-nav" aria-label="Navigasi undangan">
           <a href="#beranda">Beranda</a>
           <a href="#informasi-acara">Informasi Acara</a>
+          <a href="#rundown">Rundown</a>
           <a href="#trailer">Trailer</a>
           <a href="#konfirmasi">Konfirmasi</a>
           <a href="#pesan-doa">Pesan &amp; Doa</a>
@@ -362,6 +371,21 @@ async function submitRsvp() {
             ></iframe>
           </div>
         </div>
+      </section>
+
+      <section id="rundown" class="rundown-section container" data-reveal="up" aria-labelledby="rundown-title">
+        <div class="section-heading">
+          <span class="section-kicker">RUNDOWN ACARA</span>
+          <h2 id="rundown-title">Susunan <span>Kegiatan</span></h2>
+          <p>Berikut rangkaian kegiatan Assembly Nada untuk Ibu Pertiwi.</p>
+        </div>
+        <ol class="rundown-list">
+          <li v-for="(item, index) in rundown" :key="item.time" class="rundown-item">
+            <span class="rundown-number" aria-hidden="true">{{ String(index + 1).padStart(2, '0') }}</span>
+            <span class="rundown-time">{{ item.time }}</span>
+            <span class="rundown-activity">{{ item.activity }}</span>
+          </li>
+        </ol>
       </section>
 
       <section id="trailer" class="trailer-section container" data-reveal="right">
