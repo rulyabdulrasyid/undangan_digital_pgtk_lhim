@@ -3,8 +3,6 @@ import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
 
 const isOpening = ref(false)
 const isDismissed = ref(false)
-const isLetterModalOpen = ref(false)
-const letterModalClose = ref(null)
 const now = ref(Date.now())
 const guestName = ref('')
 const attendance = ref('')
@@ -70,14 +68,8 @@ function openInvitation() {
     })
   openTimer = window.setTimeout(() => {
     isDismissed.value = true
-    isLetterModalOpen.value = true
-    nextTick(() => letterModalClose.value?.focus())
-  }, 850)
-}
-
-function closeLetterModal() {
-  isLetterModalOpen.value = false
-  nextTick(enableScrollReveals)
+    nextTick(enableScrollReveals)
+  }, 700)
 }
 
 function enableScrollReveals() {
@@ -225,8 +217,7 @@ async function submitRsvp() {
     <section
       class="invitation-page"
       :class="{ 'is-revealed': isDismissed }"
-      :aria-hidden="!isDismissed || isLetterModalOpen"
-      :inert="isLetterModalOpen"
+      :aria-hidden="!isDismissed"
     >
       <header class="site-header container" data-reveal="down">
         <a class="brand" href="#beranda" aria-label="PG-TKIT Luqmanul Hakim Insan Madani">
@@ -247,68 +238,103 @@ async function submitRsvp() {
       </header>
 
       <section id="beranda" class="hero container">
-        <div class="hero-copy text-center" data-reveal="left">
+        <div class="hero-copy text-center" data-reveal="up">
           <span class="eyebrow"><span class="eyebrow-dot"></span> Assembly · Harmoni untuk Ibu Pertiwi</span>
           <h1>Nada untuk<br /><span>Ibu Pertiwi</span></h1>
           <p class="hero-intro">
             Mari menikmati harmoni dan penampilan istimewa anak-anak dalam perayaan
             yang mengangkat semangat cinta tanah air.
           </p>
-          <!-- <div class="hero-event">
-            <span class="event-icon" aria-hidden="true">✳</span>
-            <div>
-              <span class="event-kicker">TEMA ASSEMBLY</span>
-              <strong>PG-TKIT Luqmanul Hakim Insan Madani</strong>
-            </div>
-          </div>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#acara">Lihat detail acara <span aria-hidden="true">↓</span></a>
-            <span class="hero-note">Kehadiran Ayah &amp; Bunda berarti bagi kami.</span>
-          </div> -->
+          <a class="button button-primary hero-cta" href="#informasi-acara">
+            Lihat informasi acara <span aria-hidden="true">↓</span>
+          </a>
         </div>
 
-        <div class="hero-art" data-reveal="right" role="img" aria-label="Ilustrasi hutan hijau dengan pepohonan yang bergerak lembut">
+        <div class="hero-art" role="img" aria-label="Ilustrasi hutan hijau berlapis dengan cahaya matahari, kabut, jalur, dan tanaman">
           <div class="hero-scene" aria-hidden="true">
             <div class="sun-glow"></div>
-            <span class="floating-shape shape-star">✳</span>
+            <div class="forest-haze haze-back"></div>
+            <div class="forest-haze haze-front"></div>
+            <span class="light-ray ray-left"></span>
+            <span class="light-ray ray-center"></span>
+            <span class="light-ray ray-right"></span>
             <span class="floating-shape shape-sparkle">✦</span>
             <span class="floating-shape shape-leaf">🍃</span>
-            <span class="floating-shape shape-cloud">☁</span>
             <div class="hill hill-back"></div>
             <div class="hill hill-front"></div>
             <div class="forest-path"></div>
+            <div class="forest-understory"></div>
+            <div class="forest-tree forest-tree-distant tree-far-left"></div>
+            <div class="forest-tree forest-tree-distant tree-far-right"></div>
             <div class="forest-tree forest-tree-left"></div>
             <div class="forest-tree forest-tree-center"></div>
             <div class="forest-tree forest-tree-right"></div>
+            <span class="forest-bird bird-one"></span>
+            <span class="forest-bird bird-two"></span>
+            <span class="firefly firefly-one"></span>
+            <span class="firefly firefly-two"></span>
+            <span class="firefly firefly-three"></span>
             <span class="art-flower flower-one">🌿</span>
             <span class="art-flower flower-two">🍄</span>
             <span class="art-flower flower-three">🍃</span>
             <span class="art-flower flower-four">🌱</span>
           </div>
-          <div class="art-caption">
-            <span class="caption-icon" aria-hidden="true">🌿</span>
-            <span><strong>Harmoni Alam,</strong><br />Semangat Ibu Pertiwi</span>
-          </div>
         </div>
+      </section>
+
+      <section class="invitation-intro container" data-reveal="up" aria-labelledby="invitation-greeting">
+        <p class="invitation-basmala" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+        <h2 id="invitation-greeting" class="invitation-greeting">Assalamu’alaikum</h2>
+        <p class="invitation-salam">Warahmatullahi Wabarakatuh</p>
+        <p class="invitation-copy">
+          Dengan segala kerendahan hati, kami mengundang Ayah &amp; Bunda untuk menghadiri
+          Assembly PG-TKIT Luqmanul Hakim Insan Madani dengan tema:
+        </p>
+        <div class="invitation-divider" aria-hidden="true"><span></span><i>✧</i><span></span></div>
+        <p class="invitation-theme">“Nada untuk Ibu Pertiwi”</p>
+        <p class="invitation-thanks">
+          Atas kehadiran Ayah &amp; Bunda, kami mengucapkan terima kasih.<br />
+          Jazakumullahu khairan katsiran.
+        </p>
       </section>
 
       <section id="informasi-acara" class="details-wrap container" data-reveal="left" aria-label="Informasi acara">
         <div class="details-panel">
           <article class="detail-item detail-date">
-            <span class="detail-label">TANGGAL</span>
-            <time class="detail-date-lockup" datetime="2026-12-12" :aria-label="eventDateLabel">
-              <span class="detail-date-copy" aria-hidden="true">Sabtu<br />Desember 2026</span>
-              <span class="detail-day" aria-hidden="true">12</span>
-            </time>
+            <span class="detail-icon icon-date" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect x="3.5" y="5" width="17" height="16" rx="3" />
+                <path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01" />
+              </svg>
+            </span>
+            <div class="detail-copy">
+              <span class="detail-label">TANGGAL</span>
+              <time class="detail-value" datetime="2026-12-12">{{ eventDateLabel }}</time>
+            </div>
           </article>
           <article class="detail-item detail-time">
-            <span class="detail-label">WAKTU</span>
-            <time class="detail-time-value" datetime="07:30">07.30</time>
-            <span class="detail-secondary">WIB · SELESAI</span>
+            <span class="detail-icon icon-time" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="8.5" />
+                <path d="M12 7v5l3.5 2" />
+              </svg>
+            </span>
+            <div class="detail-copy">
+              <span class="detail-label">WAKTU</span>
+              <time class="detail-value" datetime="07:30">07.30 WIB – selesai</time>
+            </div>
           </article>
           <article class="detail-item detail-place">
-            <span class="detail-label">LOKASI</span>
-            <strong class="detail-place-value"><i class="fa-map-marker-alt"></i> Balatkop Jabar</strong>
+            <span class="detail-icon icon-place" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M19 10.25c0 5.1-7 10.25-7 10.25s-7-5.15-7-10.25a7 7 0 1 1 14 0Z" />
+                <circle cx="12" cy="10" r="2.25" />
+              </svg>
+            </span>
+            <div class="detail-copy">
+              <span class="detail-label">LOKASI</span>
+              <strong class="detail-value">Balatkop Jabar</strong>
+            </div>
           </article>
         </div>
         <aside class="countdown-panel" aria-label="Hitung mundur menuju acara">
@@ -521,58 +547,5 @@ async function submitRsvp() {
       </section>
     </Transition>
 
-    <Transition name="letter-modal">
-      <div
-        v-if="isLetterModalOpen"
-        class="letter-modal-overlay"
-        role="presentation"
-        @click.self="closeLetterModal"
-        @keydown.esc.window="closeLetterModal"
-      >
-        <section
-          class="letter-modal"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="letter-modal-title"
-        >
-          <button
-            ref="letterModalClose"
-            class="letter-modal-close"
-            type="button"
-            aria-label="Tutup surat undangan"
-            @click="closeLetterModal"
-          >×</button>
-          <div class="letter-modal-brand">
-            <img src="/image/lhim-logo-transparent.png" alt="" />
-            <span>PG-TKIT LUQMANUL HAKIM<br />INSAN MADANI</span>
-          </div>
-          <p class="letter-modal-greeting">Yth. Ayah &amp; Bunda<br />Tamu Undangan<br />di Tempat</p>
-          <p class="letter-modal-salam">Assalamualaikum Warahmatullah Wabarakatuh.</p>
-          <p class="letter-modal-copy">
-            Dengan segala kerendahan hati, kami mengundang Ayah &amp; Bunda untuk menghadiri acara Assembly PGTKIT Lukmanul Hakim Insan Madani dengan tema:
-          </p>
-          <div class="letter-modal-theme">
-            <!-- <span>ASSEMBLY</span> -->
-            <h2 id="letter-modal-title">“Nada untuk Ibu Pertiwi”</h2>
-          </div>
-          <div class="letter-modal-details">
-            <div><span>TANGGAL</span><strong>{{ eventDateLabel }}</strong></div>
-            <div><span>WAKTU</span><strong>07.30 WIB – selesai</strong></div>
-            <div><span>TEMPAT</span><strong>Balatkop Jabar</strong></div>
-          </div>
-          <p class="letter-modal-copy">
-            Kehadiran Ayah &amp; Bunda menjadi kebahagiaan dan dukungan berharga bagi anak-anak.
-          </p>
-          <p class="letter-modal-closing">
-            Wassalamualaikum Warahmatullah Wabarakatuh<br />
-            Hormat kami,<br />
-            <strong>PG-TKIT Luqmanul Hakim Insan Madani</strong>
-          </p>
-          <button class="button button-primary letter-modal-action" type="button" @click="closeLetterModal">
-            Lanjut melihat undangan <span aria-hidden="true">→</span>
-          </button>
-        </section>
-      </div>
-    </Transition>
   </main>
 </template>
