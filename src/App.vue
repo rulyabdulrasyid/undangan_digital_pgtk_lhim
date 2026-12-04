@@ -14,6 +14,7 @@ const isSubmitting = ref(false)
 const guestMessages = ref([])
 const messagesLoading = ref(true)
 const messagesError = ref('')
+const isParkingNoticeOpen = ref(false)
 const scrollRevealEnabled = ref(false)
 const backdropAudio = ref(null)
 const isMusicPlaying = ref(false)
@@ -351,15 +352,17 @@ async function submitRsvp() {
           <div class="location-card-heading">
             <span class="location-kicker">LOKASI ACARA</span>
             <h2>Balatkop Jabar</h2>
-            <p>Temukan lokasi acara dan rencanakan perjalanan Ayah &amp; Bunda.</p>
-            <a
+            <p class="fw-bold">Balai Pelatihan Tenaga Koperasi dan UMKM <br> Provinsi Jawa Barat </p>
+            <p class="location-address">  
+            Jl. Soekarno Hatta No. 708 (KM 11), Kel. Sekejati, Kec. Buahbatu, Kota Bandung, Jawa Barat 40294</p>
+            <!-- <a
               class="location-directions"
               href="https://maps.app.goo.gl/HaQW7cn8HgKocDiAA"
               target="_blank"
               rel="noopener noreferrer"
             >
               Buka petunjuk arah <span aria-hidden="true">↗</span>
-            </a>
+            </a> -->
           </div>
           <div class="location-map">
             <iframe
@@ -370,6 +373,24 @@ async function submitRsvp() {
               allowfullscreen
             ></iframe>
           </div>
+          <aside class="parking-note" aria-label="Informasi parkir">
+            <button
+              class="parking-note-toggle"
+              type="button"
+              :aria-expanded="isParkingNoticeOpen"
+              aria-controls="parking-notice-content"
+              @click="isParkingNoticeOpen = !isParkingNoticeOpen"
+            >
+              <span class="parking-note-icon" aria-hidden="true">!</span>
+              <span>{{ isParkingNoticeOpen ? 'Sembunyikan himbauan' : 'Himbauan' }}</span>
+              <span class="parking-note-indicator" aria-hidden="true">{{ isParkingNoticeOpen ? '−' : '+' }}</span>
+            </button>
+            <p v-show="isParkingNoticeOpen" id="parking-notice-content">
+              <strong>Informasi parkir:</strong> Karena area parkir di lokasi terbatas, kami mohon Ayah dan Bunda,
+              apabila memungkinkan, berkenan menggunakan kendaraan roda dua atau layanan taksi online.
+              Terima kasih atas pengertian dan kerja samanya.
+            </p>
+          </aside>
         </div>
       </section>
 

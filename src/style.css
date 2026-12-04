@@ -1311,6 +1311,83 @@ body { background: #eef2e5; }
   min-height: 280px;
   border: 0;
 }
+.parking-note {
+  grid-column: 1 / -1;
+  padding: 14px;
+  border: 1px solid rgba(71, 122, 70, .16);
+  border-left: 3px solid #d3b261;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #f3f5e9, #fbf8eb);
+  box-shadow: 0 8px 20px rgba(40, 67, 43, .05);
+  color: #4e614d;
+}
+.parking-note-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 12px;
+  border: 1px solid rgba(71, 122, 70, .14);
+  border-radius: 13px;
+  background: rgba(255, 253, 245, .78);
+  color: #31543a;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.parking-note-toggle:hover {
+  transform: translateY(-1px);
+  background: #fffdf5;
+  box-shadow: 0 5px 12px rgba(40, 67, 43, .08);
+}
+.parking-note-toggle:focus-visible {
+  outline: 2px solid #74875b;
+  outline-offset: 3px;
+}
+.parking-note-icon {
+  display: grid;
+  flex: 0 0 26px;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid rgba(71, 122, 70, .18);
+  border-radius: 9px;
+  background: #e6ecd9;
+  color: #477a46;
+  font-size: 14px;
+  font-weight: 800;
+}
+.parking-note-indicator {
+  display: grid;
+  flex: 0 0 25px;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  margin-left: auto;
+  border: 1px solid rgba(71, 122, 70, .14);
+  border-radius: 50%;
+  background: #f3f5e9;
+  color: #477a46;
+  font-size: 17px;
+  line-height: 1;
+}
+.parking-note p {
+  margin: 10px 0 0;
+  padding: 13px 15px;
+  border: 1px solid rgba(71, 122, 70, .12);
+  border-radius: 13px;
+  background: rgba(255, 253, 245, .78);
+  font-size: 12px;
+  line-height: 1.75;
+  text-align: center;
+}
+.parking-note strong {
+  color: #40563c;
+}
 
 @media (max-width: 767.98px) {
   .location-card {
@@ -1320,13 +1397,16 @@ body { background: #eef2e5; }
     border-radius: 21px;
   }
   .location-card-heading {
+    align-items: center;
     padding: 8px 7px 4px;
+    text-align: center;
   }
   .location-card-heading h2 {
     margin: 9px 0 5px;
     font-size: 24px;
   }
   .location-card-heading p {
+    max-width: 100%;
     font-size: 11px;
   }
   .location-directions {
@@ -1336,6 +1416,14 @@ body { background: #eef2e5; }
   .location-map iframe {
     min-height: 230px;
     border-radius: 15px;
+  }
+  .parking-note {
+    padding: 11px;
+    text-align: center;
+  }
+  .parking-note p {
+    padding: 12px;
+    font-size: 11.5px;
   }
 }
 
