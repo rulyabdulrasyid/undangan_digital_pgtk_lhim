@@ -351,13 +351,13 @@ async function submitRsvp() {
         <div class="location-card">
           <div class="location-card-heading">
             <span class="location-kicker">LOKASI ACARA</span>
-            <h2>Balatkop Jabar</h2>
-            <p class="fw-bold">Balai Pelatihan Tenaga Koperasi dan UMKM <br> Provinsi Jawa Barat </p>
-            <p class="location-address">  
-            Jl. Soekarno Hatta No. 708 (KM 11), Kel. Sekejati, Kec. Buahbatu, Kota Bandung, Jawa Barat 40294</p>
+            <h2>Labolatorium STIkes Dharma Husada Bandung</h2>
+            <!-- <p class="fw-bold">Jl. Cisaranten Endah, Kec. Arcamanik</p> -->
+            <p class="location-address">
+            Cisaranten Endah, Kec. Arcamanik, Kota Bandung, Jawa Barat 40293</p>
             <!-- <a
               class="location-directions"
-              href="https://maps.app.goo.gl/HaQW7cn8HgKocDiAA"
+              href="https://maps.app.goo.gl/FH1R32DK1N1W96Pz6"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -366,8 +366,8 @@ async function submitRsvp() {
           </div>
           <div class="location-map">
             <iframe
-              title="Peta lokasi Balatkop Jabar"
-              src="https://www.google.com/maps?q=-6.9378939,107.6857952&z=16&output=embed"
+              title="Peta lokasi Labolatorium STIKes Dharma Husada Bandung"
+              src="https://www.google.com/maps?q=Labolatorium+STIKes+Dharma+Husada+Bandung,+Cisaranten+Endah,+Arcamanik,+Bandung&z=16&output=embed"
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
               allowfullscreen
