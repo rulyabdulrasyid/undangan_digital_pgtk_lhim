@@ -336,7 +336,7 @@ async function submitRsvp() {
             </span>
             <div class="detail-copy">
               <span class="detail-label">LOKASI</span>
-              <strong class="detail-value">Balatkop Jabar</strong>
+              <strong class="detail-value">Labolatorium STIkes Dharma Husada Bandung</strong>
             </div>
           </article>
         </div>
