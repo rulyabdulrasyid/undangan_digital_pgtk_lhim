@@ -22,11 +22,12 @@ const audioError = ref('')
 const trailerError = ref(false)
 const trailerVideoUrl = '/video/trailer.mp4'
 const rundown = [
-  { time: '07.30 - 08.00', activity: 'Pengkondisian' },
-  { time: '08.00 - 08.10', activity: 'Opening Art' },
-  { time: '08.10 - 08.20', activity: 'Pembukaan dan Pembacaan Ayat Suci Al-Quran' },
-  { time: '08.20 - 08.45', activity: 'Sambutan dan doa' },
-  { time: '08.45 - 11.00', activity: 'Penampilan Drama Nada untuk Ibu Pertiwi' },
+  { time: '07.45 - 08.00', activity: 'Kedatangan Siswa' },
+  { time: '08.00 - 08.30', activity: 'Registrasi' },
+  { time: '08.30 - 08.40', activity: 'Opening Art' },
+  { time: '08.40 - 08.50', activity: 'Pembukaan dan Pembacaan Ayat Suci Al-Quran' },
+  { time: '08.50 - 09.15', activity: 'Sambutan dan doa' },
+  { time: '09.15 - 11.00', activity: 'Penampilan Drama Nada untuk Ibu Pertiwi' },
   { time: '11.00 - selesai', activity: 'Penutupan' },
 ]
 
